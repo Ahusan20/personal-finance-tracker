@@ -1,0 +1,178 @@
+# Personal Finance Tracker
+
+A responsive full-stack personal finance tracker built with React, TypeScript,
+Express, MongoDB, and free/open-source tools.
+
+## Features
+
+- Secure registration, login, logout, and protected routes
+- Income and expense transaction CRUD
+- Category selection, notes, dates, and transaction filtering
+- Dashboard totals for income, expenses, and balance
+- Category expense pie chart and monthly trend bar chart
+- Responsive mobile/tablet/desktop layouts
+- Loading, empty, validation, error, confirmation, and toast states
+- User-scoped database queries
+
+## Architecture
+
+```text
+React + Tailwind
+      |
+      | Axios / JSON
+      v
+Express REST API
+      |
+      | Mongoose
+      v
+MongoDB
+```
+
+## Local setup
+
+Requirements:
+
+- Node.js 20 or newer
+- npm
+- Docker (optional, for local MongoDB)
+
+### 1. Start MongoDB
+
+```powershell
+docker compose up -d mongodb
+```
+
+Or use a MongoDB Atlas connection string.
+
+### 2. Configure the backend
+
+```powershell
+Copy-Item server\.env.example server\.env
+```
+
+Set `MONGODB_URI` and replace `JWT_SECRET` with a long random value.
+
+### 3. Install dependencies
+
+```powershell
+npm install --prefix server
+npm install --prefix client
+```
+
+### 4. Start development servers
+
+In separate terminals:
+
+```powershell
+npm run dev --prefix server
+npm run dev --prefix client
+```
+
+The frontend runs at `http://localhost:5173` and proxies `/api` to the backend
+at `http://localhost:5000`.
+
+## Commands
+
+```powershell
+npm run build
+npm test
+npm run typecheck
+npm run lint
+```
+
+## Environment variables
+
+### Server
+
+| Variable | Purpose |
+|---|---|
+| `NODE_ENV` | Runtime mode |
+| `PORT` | Backend port |
+| `MONGODB_URI` | MongoDB connection URI |
+| `JWT_SECRET` | JWT signing secret |
+| `JWT_EXPIRES_IN` | Token lifetime |
+| `CLIENT_ORIGIN` | Allowed frontend origin |
+| `COOKIE_SECURE` | Set `true` for HTTPS production |
+| `COOKIE_SAME_SITE` | `lax`, `strict`, or `none` |
+
+### Client
+
+| Variable | Purpose |
+|---|---|
+| `VITE_API_URL` | API base URL; `/api` for local proxy |
+
+## API
+
+```text
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/logout
+GET  /api/auth/me
+
+GET    /api/transactions
+POST   /api/transactions
+PATCH  /api/transactions/:id
+DELETE /api/transactions/:id
+GET    /api/transactions/dashboard
+GET    /api/health
+```
+
+Transaction filters:
+
+```text
+?from=YYYY-MM-DD&to=YYYY-MM-DD&category=Food&type=expense
+&sort=date_desc&page=1&limit=20
+```
+
+## Testing
+
+- Backend: Vitest + Supertest
+- Frontend: Vitest + React Testing Library
+- Tests cover registration/authentication, protected routes, transaction creation,
+  transaction listing, and form conversion to integer minor units.
+
+## Deployment
+
+### Database
+
+Create a free MongoDB Atlas cluster and database user. Add the backend host to
+the Atlas network-access allowlist.
+
+### Backend on Render
+
+- Root directory: `server`
+- Build: `npm ci && npm run build`
+- Start: `npm start`
+- Health check: `/api/health`
+- Set the server environment variables.
+- Set `COOKIE_SECURE=true`.
+
+### Frontend on Vercel
+
+- Root directory: `client`
+- Build: `npm run build`
+- Output: `dist`
+- Set `VITE_API_URL` to the deployed backend URL ending in `/api`.
+
+For cross-site frontend/backend deployments, set `COOKIE_SAME_SITE=none`,
+`COOKIE_SECURE=true`, and configure `CLIENT_ORIGIN` to the exact frontend URL.
+
+## Money handling
+
+Amounts are stored as integer minor units (cents) in MongoDB. This prevents
+floating-point rounding errors. UI values are converted to cents before API
+submission and formatted for display.
+
+## Security
+
+- Passwords use bcrypt with 12 rounds.
+- JWT is stored in an HTTP-only cookie.
+- Every transaction query is scoped by authenticated user ID.
+- CORS, Helmet, request-size limits, and rate limiting are enabled.
+- Secrets are read from environment variables and excluded by `.gitignore`.
+
+## Bonus backlog
+
+Recurring transactions, CSV/PDF export, monthly email reports, PWA support,
+dark mode, receipt OCR, multi-currency support, and savings goals are not part
+of the MVP.

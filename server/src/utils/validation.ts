@@ -1,0 +1,43 @@
+import { z } from 'zod';
+import { categories } from '../models/Transaction.js';
+
+export const registerSchema = z.object({
+  name: z.string().trim().min(2).max(50),
+  email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
+  password: z.string().min(8).max(72),
+});
+
+export const loginSchema = z.object({
+  email: z.string().trim().email().transform((value) => value.toLowerCase()),
+  password: z.string().min(1).max(72),
+});
+
+const incomeCategories = ['Salary', 'Freelance', 'Investment', 'Other Income'];
+const expenseCategories = categories.filter((category) => !incomeCategories.includes(category));
+
+export const transactionSchema = z.object({
+  type: z.enum(['income', 'expense']),
+  amountInMinorUnits: z.number().int().positive(),
+  category: z.enum(categories),
+  note: z.string().trim().max(250).default(''),
+  date: z.string().datetime(),
+}).superRefine((value, context) => {
+  const allowed = value.type === 'income' ? incomeCategories : expenseCategories;
+  if (!allowed.includes(value.category)) {
+    context.addIssue({
+      code: 'custom',
+      path: ['category'],
+      message: `Category does not match ${value.type}.`,
+    });
+  }
+});
+
+export const transactionQuerySchema = z.object({
+  from: z.string().date().optional(),
+  to: z.string().date().optional(),
+  category: z.enum(categories).optional(),
+  type: z.enum(['income', 'expense']).optional(),
+  sort: z.enum(['date_desc', 'date_asc']).default('date_desc'),
+  page: z.coerce.number().int().positive().default(1),
+  limit: z.coerce.number().int().positive().max(100).default(20),
+});
