@@ -15,6 +15,9 @@ export function publicUser(user: {
 }
 
 export function createToken(userId: string): string {
+  if (!env.jwtSecret) {
+    throw new Error('Missing required environment variable: JWT_SECRET');
+  }
   return jwt.sign({}, env.jwtSecret, {
     subject: userId,
     expiresIn: env.jwtExpiresIn as jwt.SignOptions['expiresIn'],

@@ -2,6 +2,9 @@ import mongoose from 'mongoose';
 import { env } from './env.js';
 
 export async function connectDatabase(): Promise<void> {
+  if (!env.mongoUri) {
+    throw new Error('Missing required environment variable: MONGODB_URI');
+  }
   await mongoose.connect(env.mongoUri);
 }
 
