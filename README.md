@@ -138,6 +138,10 @@ Transaction filters:
   transaction listing, form conversion to integer minor units, real MongoDB
   budget calculations, dashboard totals, and cross-user isolation.
 
+GitHub Actions runs lint, type checks, tests, and production builds on every push
+and pull request. The test job uses a MongoDB 7 service container for real
+database-backed service tests.
+
 ## Deployment
 
 Production URLs:
