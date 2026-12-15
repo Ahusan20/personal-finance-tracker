@@ -142,7 +142,17 @@ npm run lint
 |---|---|
 | `VITE_API_URL` | API base URL; `/api` for local proxy |
 
+## Documentation & Deliverables
+
+- [Database Schema & ERD](docs/database-schema.md)
+- [Full API Documentation](docs/api.md)
+- [Postman Collection](docs/postman/personal-finance-tracker.postman_collection.json) ([Production Env](docs/postman/production.postman_environment.json) · [Local Env](docs/postman/local.postman_environment.json))
+- [Project Presentation (.pptx)](docs/presentation/Pennywise-Presentation.pptx) · [Interactive Web Slides](docs/presentation/index.html)
+- [Demo Walkthrough Script](docs/demo-script.md)
+
 ## API
+
+See [docs/api.md](docs/api.md) for full request/response schemas, validation rules, error codes, and Postman examples.
 
 ```text
 POST /api/auth/register

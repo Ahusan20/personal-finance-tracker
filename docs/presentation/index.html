@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pennywise — Project Presentation</title>
+    <style>
+      :root {
+        --dark: #0d251e;
+        --emerald: #0f9f75;
+        --mint: #d7f7e9;
+        --bg: #f4f7f5;
+        --card: #ffffff;
+        --border: #dde6e1;
+        --text: #17201d;
+        --muted: #5b6d67;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", system-ui, sans-serif;
+        background: #07110e;
+        color: var(--text);
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+      .deck {
+        width: min(1200px, 96vw);
+        aspect-ratio: 16 / 9;
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+        background: var(--bg);
+      }
+      .slide {
+        display: none;
+        width: 100%;
+        height: 100%;
+        padding: 46px 54px 56px;
+        position: relative;
+      }
+      .slide.active { display: flex; flex-direction: column; }
+      .slide.hero {
+        background: var(--dark);
+        color: white;
+        justify-content: center;
+        border-left: 14px solid var(--emerald);
+      }
+      .slide:not(.hero)::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 7px;
+        background: var(--emerald);
+      }
+      .eyebrow {
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--emerald);
+        margin-bottom: 6px;
+      }
+      .hero .eyebrow {
+        display: inline-block;
+        width: fit-content;
+        padding: 6px 14px;
+        border-radius: 99px;
+        background: #164d3d;
+        color: var(--mint);
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0 0 12px; font-size: clamp(2.4rem, 4.5vw, 3.8rem); letter-spacing: -0.04em; }
+      h2 { margin: 0 0 22px; font-size: clamp(1.4rem, 2.3vw, 2rem); letter-spacing: -0.03em; }
+      .subtitle { font-size: 1.3rem; color: var(--mint); margin: 0 0 14px; }
+      .lead { color: #a8c2b9; max-width: 780px; line-height: 1.6; }
+      .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+      .pills span {
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: #13352b;
+        border: 1px solid #295b4d;
+        color: var(--mint);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 22px;
+      }
+      .dark-card {
+        background: #13352b;
+        border: 1px solid #295b4d;
+        border-radius: 14px;
+        padding: 18px 20px;
+        color: #d9eae3;
+      }
+      .dark-card h3 { color: var(--mint); margin: 0 0 8px; }
+      .card h3 { margin: 0 0 10px; color: var(--emerald); font-size: 1.08rem; }
+      .card p, .card li { color: var(--text); line-height: 1.5; font-size: 0.95rem; }
+      .muted { color: var(--muted); }
+      .shot-layout { display: grid; grid-template-columns: 2.15fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+      .shot-frame {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .shot-frame img { max-width: 100%; max-height: 100%; border-radius: 8px; object-fit: contain; }
+      .controls {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: rgba(13, 37, 30, 0.92);
+        color: #f3faf7;
+        padding: 8px 16px;
+        border-radius: 99px;
+        border: 1px solid #295b4d;
+        font-size: 0.9rem;
+      }
+      .controls button {
+        border: 0;
+        background: #18ad82;
+        color: white;
+        border-radius: 99px;
+        padding: 6px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      code, pre { font-family: Consolas, monospace; font-size: 0.85rem; }
+      @media print {
+        body { background: white; }
+        .deck { width: 100%; box-shadow: none; }
+        .slide { display: flex !important; page-break-after: always; height: 100vh; }
+        .controls { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <section class="slide hero active">
+        <div class="eyebrow">Capstone Project</div>
+        <h1>Pennywise</h1>
+        <p class="subtitle">Personal Finance Tracker — Full-Stack MERN Web Application</p>
+        <p class="lead">
+          Responsive budgeting, expense analytics, recurring automation, and secure JWT authentication built with React, TypeScript, Express, and MongoDB.
+        </p>
+        <div class="pills">
+          <span>React 19 + Vite</span><span>Tailwind CSS</span><span>Express 5 + TS</span>
+          <span>MongoDB + Mongoose</span><span>Recharts</span><span>Vercel</span>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Overview</div>
+        <h2>Problem Statement & Core Goals</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Why Personal Finance Tracking?</h3>
+            <ul>
+              <li>Manual spreadsheets are error-prone and awkward on mobile screens.</li>
+              <li>Floating-point arithmetic causes rounding drift in currency totals.</li>
+              <li>Users need instant visual insight into category expenses, cashflow trends, and monthly budget caps in one secure app.</li>
+            </ul>
+          </div>
+          <div style="display:grid;gap:12px">
+            <div class="card"><h3>Track Income & Expenses</h3><p>Add, edit, delete, filter, and sort transactions with notes and category validation.</p></div>
+            <div class="card"><h3>Visualize Spending</h3><p>Recharts PieChart (category expenses) and BarChart (monthly trends).</p></div>
+            <div class="card"><h3>Manage Monthly Budgets</h3><p>Per-category spending limits with real-time progress bars and alerts.</p></div>
+            <div class="card"><h3>Secure Personal Data</h3><p>HttpOnly JWT cookies, bcrypt hashing, and strict user-scoped DB queries.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">System Design</div>
+        <h2>Tech Stack & Request Architecture</h2>
+        <div class="grid-4" style="margin-bottom:20px">
+          <div class="card"><h3>1. Frontend SPA</h3><p>React 19, TypeScript, Vite, Tailwind CSS, Context API, React Hook Form, Zod, Recharts.</p></div>
+          <div class="card"><h3>2. Vercel Proxy</h3><p>Same-origin <code>/api/*</code> rewrite prevents cross-site third-party cookie blocking.</p></div>
+          <div class="card"><h3>3. Express 5 API</h3><p>Routes, Controllers, Zod validation, Services, Helmet, CORS, Rate Limiting, PDFKit.</p></div>
+          <div class="card"><h3>4. MongoDB + Cron</h3><p>MongoDB Atlas + Mongoose aggregations, plus Vercel Cron for recurring &amp; email jobs.</p></div>
+        </div>
+        <div class="dark-card">
+          <h3>Key Engineering Decisions</h3>
+          <p>All money is stored as integer minor units (cents) to avoid floating-point errors. Lazy route splitting keeps initial bundles fast (&lt; 500 kB per chunk).</p>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Data Layer</div>
+        <h2>MongoDB Collections & Schema Design</h2>
+        <div style="display:grid;gap:12px">
+          <div class="card"><h3>users</h3><p><code>_id, name, email (unique), passwordHash (select: false), monthlyReportEnabled</code></p></div>
+          <div class="card"><h3>transactions</h3><p><code>_id, userId (idx), type, amountInMinorUnits, category, note, date</code> · Indexes: <code>{userId, date: -1}</code>, <code>{userId, category}</code></p></div>
+          <div class="card"><h3>budgets</h3><p><code>_id, userId (idx), category, amountInMinorUnits, periodStart, periodEnd</code> · Unique: <code>{userId, category, periodStart}</code></p></div>
+          <div class="card"><h3>recurringtransactions</h3><p><code>_id, userId (idx), type, amountInMinorUnits, category, frequency, nextRun, active</code> · Index: <code>{active, nextRun}</code></p></div>
+          <div class="card"><h3>contactsubmissions</h3><p><code>_id, name, email, subject, message, status, emailStatus, emailSentAt, emailError</code></p></div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Backend Services</div>
+        <h2>RESTful API & Security Architecture</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>API Endpoints (21 Routes)</h3>
+            <pre>Auth:       POST /register, /login, /logout
+            GET /me · PATCH /monthly-report
+Txns:       GET|POST /transactions
+            PATCH|DELETE /transactions/:id
+            GET /transactions/dashboard
+            GET /transactions/export.csv | .pdf
+Budgets:    GET /budgets/progress?month=YYYY-MM
+            POST /budgets · PATCH|DELETE /budgets/:id
+Recurring:  GET|POST /recurring · DELETE /recurring/:id
+            GET /recurring/process (Cron)
+Reports:    GET /reports/monthly/send (Cron)
+Contact:    POST /contact · GET /health</pre>
+          </div>
+          <div class="card">
+            <h3>Security Controls</h3>
+            <ul>
+              <li><strong>bcrypt (12 rounds)</strong> password hashing.</li>
+              <li><strong>HttpOnly JWT cookies</strong> with Secure &amp; SameSite flags.</li>
+              <li><strong>User-scoped queries</strong> on every transaction, budget, and recurring route.</li>
+              <li><strong>Helmet, CORS, 20kb payload cap</strong>, and endpoint rate limits.</li>
+              <li><strong>Bearer CRON_SECRET</strong> authentication on scheduled routes.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Live Interface</div>
+        <h2>Dashboard, Filters & Interactive Charts</h2>
+        <div class="shot-layout">
+          <div class="shot-frame"><img src="../screenshots/dashboard.png" alt="Dashboard screenshot" /></div>
+          <div class="card">
+            <h3>Highlights</h3>
+            <ul>
+              <li>Personalized username greeting.</li>
+              <li>Reusable <code>StatsCard</code> summary cards.</li>
+              <li>Live filter bar (Type, Category, From, To) updating charts and recent items together.</li>
+              <li>Recharts PieChart &amp; BarChart with dark theme support.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Live Interface</div>
+        <h2>Transactions, Exports & Recurring Rules</h2>
+        <div class="shot-layout">
+          <div class="shot-frame"><img src="../screenshots/transactions.png" alt="Transactions screenshot" /></div>
+          <div class="card">
+            <h3>Capabilities</h3>
+            <ul>
+              <li>Validated Add/Edit form with automatic category matching.</li>
+              <li>Filter bar + date sort + server-backed pagination.</li>
+              <li>Filtered CSV and PDF downloads.</li>
+              <li>Daily, weekly, and monthly recurring transaction rules.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Live Interface</div>
+        <h2>Monthly Budgets & Mobile Responsiveness</h2>
+        <div class="shot-layout">
+          <div class="shot-frame"><img src="../screenshots/budgets.png" alt="Budgets screenshot" /></div>
+          <div class="shot-frame"><img src="../screenshots/mobile-dashboard.png" alt="Mobile screenshot" /></div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Quality Assurance</div>
+        <h2>Automated Testing, CI/CD & Production</h2>
+        <div class="grid-2">
+          <div class="card"><h3>Backend Tests (15 Passed)</h3><p>Vitest + Supertest API tests and real MongoDB tests for aggregations, user isolation, budget calculations, and recurring rules.</p></div>
+          <div class="card"><h3>Frontend Tests (9 Passed)</h3><p>Vitest + React Testing Library covering forms, filters, dashboard greeting, budgets, recurring panel, theme toggle, contact form, and mobile menu.</p></div>
+          <div class="card"><h3>GitHub Actions CI</h3><p>Runs lint (Oxlint), TypeScript checks, 24 tests with MongoDB 7, and production builds on every push and PR.</p></div>
+          <div class="card"><h3>Vercel Production + Crons</h3><p>Serverless Express API and Vite SPA deployed on Vercel with automated daily recurring and monthly email cron schedules.</p></div>
+        </div>
+      </section>
+
+      <section class="slide hero">
+        <div class="eyebrow">Beyond MVP</div>
+        <h2>Bonus Features & Live Links</h2>
+        <div class="grid-3" style="margin-bottom:22px">
+          <div class="dark-card"><h3>CSV &amp; PDF Exports</h3><p>Filtered downloadable statements.</p></div>
+          <div class="dark-card"><h3>Recurring Rules</h3><p>Automated daily cron processing.</p></div>
+          <div class="dark-card"><h3>Monthly Emails</h3><p>Nodemailer summaries with opt-in.</p></div>
+          <div class="dark-card"><h3>Installable PWA</h3><p>Offline app shell caching.</p></div>
+          <div class="dark-card"><h3>Light / Dark Mode</h3><p>Manual + system default theme.</p></div>
+          <div class="dark-card"><h3>Contact Us Page</h3><p>Validated &amp; rate-limited inbox.</p></div>
+        </div>
+        <div class="dark-card">
+          <p><strong>Live App:</strong> https://personal-finance-tracker-psi-azure.vercel.app<br />
+          <strong>API Health:</strong> https://personal-finance-api-tau.vercel.app/api/health<br />
+          <strong>GitHub:</strong> https://github.com/Ahusan20/personal-finance-tracker</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="controls">
+      <button type="button" id="prev">← Prev</button>
+      <span id="counter">1 / 10</span>
+      <button type="button" id="next">Next →</button>
+    </div>
+
+    <script>
+      const slides = [...document.querySelectorAll('.slide')];
+      const counter = document.getElementById('counter');
+      let index = 0;
+      function show(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => s.classList.toggle('active', n === index));
+        counter.textContent = `${index + 1} / ${slides.length}`;
+      }
+      document.getElementById('prev').onclick = () => show(index - 1);
+      document.getElementById('next').onclick = () => show(index + 1);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') show(index + 1);
+        if (e.key === 'ArrowLeft') show(index - 1);
+      });
+    </script>
+  </body>
+</html>
