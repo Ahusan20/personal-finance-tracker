@@ -133,19 +133,25 @@ Transaction filters:
 
 ## Deployment
 
+Production URLs:
+
+- Frontend: https://personal-finance-tracker-psi-azure.vercel.app
+- Backend: https://personal-finance-api-tau.vercel.app
+- Repository: https://github.com/Ahusan20/personal-finance-tracker
+
 ### Database
 
 Create a free MongoDB Atlas cluster and database user. Add the backend host to
 the Atlas network-access allowlist.
 
-### Backend on Render
+### Backend on Vercel
 
 - Root directory: `server`
-- Build: `npm ci && npm run build`
-- Start: `npm start`
-- Health check: `/api/health`
-- Set the server environment variables.
+- Vercel detects `api/index.ts` as the serverless Express entry point.
+- Set the server environment variables in the Vercel project.
 - Set `COOKIE_SECURE=true`.
+- Set `COOKIE_SAME_SITE=none` for cross-domain frontend/backend cookies.
+- Health check: `/api/health`
 
 ### Frontend on Vercel
 
