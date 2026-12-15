@@ -36,7 +36,10 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   return (
     <div className="auth-page">
       <section className="auth-card">
-        <div className="brand">Pennywise</div>
+        <div className="brand">
+          <img src="/pennywise-icon.svg" alt="" />
+          <span>Pennywise</span>
+        </div>
         <div className="auth-eyebrow">Personal finance, made clear</div>
         <h1>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
         <p>{mode === 'login' ? 'Sign in to manage your money.' : 'Start tracking your finances today.'}</p>

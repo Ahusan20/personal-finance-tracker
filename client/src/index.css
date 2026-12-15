@@ -28,10 +28,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   display: flex; align-items: center; gap: 10px;
   font-size: 1.35rem; font-weight: 800; letter-spacing: -.03em;
 }
-.brand::before {
-  content: ""; width: 10px; height: 10px; border-radius: 4px;
-  background: #34d399; box-shadow: 0 0 0 5px rgba(52, 211, 153, .13);
-}
+.brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 6px 16px rgba(5, 37, 28, .18); }
 .sidebar nav { display: grid; gap: 8px; margin-top: 38px; }
 .sidebar nav a {
   display: flex; align-items: center; gap: 10px; padding: 11px 12px;

@@ -15,7 +15,10 @@ export function AppShell() {
     <div className="app-shell">
       <aside className="sidebar">
         <div>
-          <div className="brand">Pennywise</div>
+          <div className="brand">
+            <img src="/pennywise-icon.svg" alt="" />
+            <span>Pennywise</span>
+          </div>
           <nav aria-label="Main navigation">
             <NavLink to="/dashboard"><LayoutDashboard size={18} /> Dashboard</NavLink>
             <NavLink to="/transactions"><ReceiptText size={18} /> Transactions</NavLink>
