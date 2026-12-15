@@ -37,6 +37,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
     <div className="auth-page">
       <section className="auth-card">
         <div className="brand">Pennywise</div>
+        <div className="auth-eyebrow">Personal finance, made clear</div>
         <h1>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
         <p>{mode === 'login' ? 'Sign in to manage your money.' : 'Start tracking your finances today.'}</p>
         <form onSubmit={handleSubmit(submit)}>

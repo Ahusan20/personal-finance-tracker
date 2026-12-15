@@ -6,7 +6,7 @@ import {
 import { api, errorMessage } from '../api/client';
 import type { DashboardData, Transaction } from '../types';
 
-const colors = ['#2563eb', '#14b8a6', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b'];
+const colors = ['#0f9f75', '#f28b7d', '#f4b860', '#4f76d4', '#2aa5a1', '#8a9d96'];
 const formatMoney = (value: number) => new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
@@ -65,8 +65,8 @@ export function Dashboard() {
                 <YAxis tickFormatter={(value) => `$${value / 100}`} />
                 <Tooltip formatter={(value) => formatMoney(Number(value))} />
                 <Legend />
-                <Bar dataKey="income" fill="#2563eb" />
-                <Bar dataKey="expenses" fill="#ef4444" />
+                <Bar dataKey="income" fill="#0f9f75" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="expenses" fill="#e65b55" radius={[5, 5, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           ) : <p className="empty">Add transactions to see monthly trends.</p>}
