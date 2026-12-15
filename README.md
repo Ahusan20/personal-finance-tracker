@@ -96,6 +96,10 @@ npm run lint
 | `CLIENT_ORIGIN` | Allowed frontend origin |
 | `COOKIE_SECURE` | Set `true` for HTTPS production |
 | `COOKIE_SAME_SITE` | `lax`, `strict`, or `none` |
+| `SUPPORT_EMAIL` | Inbox and SMTP login for contact messages |
+| `SUPPORT_EMAIL_PASS` | Gmail app password for SMTP |
+| `SMTP_HOST` | SMTP host; defaults to `smtp.gmail.com` |
+| `SMTP_PORT` | SMTP port; defaults to `465` |
 
 ### Client
 
@@ -193,6 +197,8 @@ submission and formatted for display.
 - Secrets are read from environment variables and excluded by `.gitignore`.
 - Contact submissions are stored in MongoDB and protected by validation,
   request-rate limiting, and a honeypot field.
+- Successful submissions are emailed to `SUPPORT_EMAIL`. Use a Gmail app password,
+  not the normal account password.
 
 ## Bonus backlog
 

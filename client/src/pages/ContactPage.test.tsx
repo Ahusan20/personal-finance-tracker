@@ -16,7 +16,7 @@ describe('ContactPage', () => {
   it('submits a valid contact message', async () => {
     const user = userEvent.setup();
     vi.mocked(api.post).mockResolvedValue({
-      data: { message: 'Your message has been received.' },
+      data: { message: 'Your message has been sent.' },
     });
 
     render(
@@ -39,6 +39,6 @@ describe('ContactPage', () => {
       message: 'How do monthly budgets work?',
       website: '',
     });
-    expect(screen.getByRole('status')).toHaveTextContent('received');
+    expect(screen.getByRole('status')).toHaveTextContent('sent');
   });
 });

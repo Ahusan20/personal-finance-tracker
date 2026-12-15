@@ -38,6 +38,8 @@ vi.mock('../src/services/contactService.js', () => ({
     _id: 'contact-1',
     status: 'new',
   }),
+  sendContactEmail: vi.fn().mockResolvedValue(undefined),
+  updateContactEmailStatus: vi.fn().mockResolvedValue(undefined),
 }));
 
 let app: typeof import('../src/app.js').app;
@@ -93,6 +95,6 @@ describe('Personal Finance API', () => {
       website: '',
     });
     expect(response.status).toBe(201);
-    expect(response.body.message).toContain('received');
+    expect(response.body.message).toContain('sent');
   });
 });

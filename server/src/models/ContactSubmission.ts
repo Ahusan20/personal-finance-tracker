@@ -18,6 +18,14 @@ const contactSubmissionSchema = new mongoose.Schema(
       default: 'new',
       index: true,
     },
+    emailStatus: {
+      type: String,
+      enum: ['pending', 'sent', 'failed'],
+      default: 'pending',
+      index: true,
+    },
+    emailSentAt: { type: Date },
+    emailError: { type: String, maxlength: 500 },
   },
   { timestamps: true },
 );
