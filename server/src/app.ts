@@ -22,6 +22,7 @@ app.use(
   authRoutes,
 );
 app.use('/api/transactions', transactionRoutes);
+app.get('/', (_req, res) => res.json({ status: 'ok', service: 'personal-finance-api' }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 
 app.use(notFound);
