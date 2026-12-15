@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { env } from '../config/env.js';
 import { createToken, findUserById, login, register } from '../services/authService.js';
 import { loginSchema, registerSchema } from '../utils/validation.js';
+import { getAuthenticatedUserId } from '../utils/auth.js';
 
 function setToken(res: Response, userId: string): void {
   res.cookie('token', createToken(userId), {
@@ -47,7 +48,7 @@ export function logoutController(_req: Request, res: Response): void {
 
 export async function meController(req: Request, res: Response, next: NextFunction) {
   try {
-    const user = await findUserById(req.user!.id);
+    const user = await findUserById(getAuthenticatedUserId(req));
     if (!user) return res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Authentication required.' } });
     res.json({ user });
   } catch (error) {
