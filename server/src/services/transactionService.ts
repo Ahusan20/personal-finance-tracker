@@ -64,7 +64,7 @@ export async function updateTransaction(
   const item = await Transaction.findOneAndUpdate(
     { _id: id, userId },
     { ...input, date: new Date(input.date) },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   );
   if (!item) throw new HttpError(404, 'Transaction was not found.', 'NOT_FOUND');
   return item;

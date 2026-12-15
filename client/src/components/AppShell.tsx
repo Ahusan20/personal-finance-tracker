@@ -1,4 +1,4 @@
-import { LogOut, LayoutDashboard, ReceiptText } from 'lucide-react';
+import { LogOut, LayoutDashboard, ReceiptText, WalletCards } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
@@ -19,6 +19,7 @@ export function AppShell() {
           <nav aria-label="Main navigation">
             <NavLink to="/dashboard"><LayoutDashboard size={18} /> Dashboard</NavLink>
             <NavLink to="/transactions"><ReceiptText size={18} /> Transactions</NavLink>
+            <NavLink to="/budgets"><WalletCards size={18} /> Budgets</NavLink>
           </nav>
         </div>
         <div className="sidebar-user">

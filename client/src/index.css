@@ -75,6 +75,16 @@ button { cursor: pointer; }
 .transaction-list small { color: #64748b; }
 .transaction-list strong.income { color: #0f766e; }
 .transaction-list strong.expense { color: #dc2626; }
+.budget-list { display: grid; gap: 18px; }
+.budget-list article { display: grid; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+.budget-list article > div:first-child,
+.budget-list article > div:last-child { display: flex; justify-content: space-between; gap: 12px; }
+.budget-list article span { color: #64748b; font-size: .9rem; }
+.budget-list article button { border: 0; background: transparent; color: #dc2626; }
+.progress-track { height: 10px; overflow: hidden; border-radius: 99px; background: #e2e8f0; }
+.progress-track span { display: block; height: 100%; background: #2563eb; }
+.progress-track span.over { background: #dc2626; }
+.over-text { color: #dc2626; }
 .row-actions { display: flex; gap: 6px; }
 .row-actions button { border: 0; background: #eef2ff; color: #3730a3; border-radius: 6px; padding: 6px 8px; }
 

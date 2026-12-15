@@ -22,3 +22,14 @@ export type DashboardData = {
   categoryExpenses: Array<{ name: string; value: number }>;
   monthly: Array<{ month: string; income: number; expenses: number }>;
 };
+
+export type BudgetProgress = {
+  id: string;
+  category: string;
+  amountInMinorUnits: number;
+  spentInMinorUnits: number;
+  remainingInMinorUnits: number;
+  percentage: number;
+  isOverBudget: boolean;
+  month: string;
+};

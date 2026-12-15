@@ -9,6 +9,7 @@ Express, MongoDB, and free/open-source tools.
 - Income and expense transaction CRUD
 - Category selection, notes, dates, and transaction filtering
 - Dashboard totals for income, expenses, and balance
+- Monthly category budgets with spending progress and over-budget alerts
 - Category expense pie chart and monthly trend bar chart
 - Responsive mobile/tablet/desktop layouts
 - Loading, empty, validation, error, confirmation, and toast states
@@ -109,6 +110,11 @@ POST /api/auth/login
 POST /api/auth/logout
 GET  /api/auth/me
 
+GET    /api/budgets/progress?month=YYYY-MM
+POST   /api/budgets
+PATCH  /api/budgets/:id
+DELETE /api/budgets/:id
+
 GET    /api/transactions
 POST   /api/transactions
 PATCH  /api/transactions/:id
@@ -129,7 +135,8 @@ Transaction filters:
 - Backend: Vitest + Supertest
 - Frontend: Vitest + React Testing Library
 - Tests cover registration/authentication, protected routes, transaction creation,
-  transaction listing, and form conversion to integer minor units.
+  transaction listing, form conversion to integer minor units, real MongoDB
+  budget calculations, dashboard totals, and cross-user isolation.
 
 ## Deployment
 
