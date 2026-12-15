@@ -209,4 +209,55 @@ describe('database-backed finance services', () => {
         balance: 7_500,
     });
   });
+
+  it('filters dashboard summary by date range, category, and type', async () => {
+    const user = await User.create({
+      name: 'Dashboard Filter User',
+      email: 'dash-filter@example.com',
+      passwordHash: 'hash',
+    });
+    const userId = user._id.toString();
+
+    await createTransaction(userId, {
+      type: 'income',
+      amountInMinorUnits: 50_000,
+      category: 'Salary',
+      note: 'Dec salary',
+      date: '2026-12-01T12:00:00.000Z',
+    });
+    await createTransaction(userId, {
+      type: 'expense',
+      amountInMinorUnits: 4_000,
+      category: 'Food',
+      note: 'Lunch',
+      date: '2026-12-10T12:00:00.000Z',
+    });
+    await createTransaction(userId, {
+      type: 'expense',
+      amountInMinorUnits: 9_000,
+      category: 'Transport',
+      note: 'Train pass',
+      date: '2026-11-15T12:00:00.000Z',
+    });
+
+    const decFood = await dashboardSummary(userId, {
+      from: '2026-12-01',
+      to: '2026-12-31',
+      category: 'Food',
+    });
+    expect(decFood).toMatchObject({
+      income: 0,
+      expenses: 4_000,
+      balance: -4_000,
+      categoryExpenses: [{ name: 'Food', value: 4_000 }],
+    });
+
+    const incomeOnly = await dashboardSummary(userId, { type: 'income' });
+    expect(incomeOnly).toMatchObject({
+      income: 50_000,
+      expenses: 0,
+      balance: 50_000,
+      categoryExpenses: [],
+    });
+  });
 });

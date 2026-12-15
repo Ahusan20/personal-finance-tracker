@@ -2,22 +2,12 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { api, errorMessage } from '../api/client';
 import type { RecurringTransaction } from '../types';
-
-const categories = [
-  'Salary',
-  'Freelance',
-  'Investment',
-  'Other Income',
-  'Housing',
-  'Food',
-  'Transport',
-  'Utilities',
-  'Health',
-  'Entertainment',
-  'Education',
-  'Shopping',
-  'Other Expense',
-];
+import {
+  expenseCategories,
+  formatDate,
+  formatMoney,
+  incomeCategories,
+} from '../utils/finance';
 
 export function RecurringPanel() {
   const [items, setItems] = useState<RecurringTransaction[]>([]);
@@ -77,9 +67,7 @@ export function RecurringPanel() {
   };
 
   const availableCategories =
-    type === 'income'
-      ? categories.slice(0, 4)
-      : categories.slice(4);
+    type === 'income' ? incomeCategories : expenseCategories;
 
   return (
     <section className="card recurring-panel">
@@ -166,9 +154,9 @@ export function RecurringPanel() {
             <article key={item._id}>
               <div>
                 <b>{item.category}</b>
-                <span>{item.frequency} · {new Date(item.nextRun).toLocaleDateString()}</span>
+                <span>{item.frequency} · {formatDate(item.nextRun)}</span>
               </div>
-              <strong>${(item.amountInMinorUnits / 100).toFixed(2)}</strong>
+              <strong>{formatMoney(item.amountInMinorUnits)}</strong>
               <button onClick={() => void remove(item._id)}>Remove</button>
             </article>
           ))}

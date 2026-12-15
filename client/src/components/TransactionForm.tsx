@@ -3,12 +3,7 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import type { Transaction, TransactionType } from '../types';
-
-const incomeCategories = ['Salary', 'Freelance', 'Investment', 'Other Income'];
-const expenseCategories = [
-  'Housing', 'Food', 'Transport', 'Utilities', 'Health',
-  'Entertainment', 'Education', 'Shopping', 'Other Expense',
-];
+import { expenseCategories, incomeCategories } from '../utils/finance';
 
 const schema = z.object({
   type: z.enum(['income', 'expense']),
@@ -32,7 +27,7 @@ type Props = {
 };
 
 export function TransactionForm({ initial, onSubmit }: Props) {
-  const { register, handleSubmit, watch, reset, formState: { errors, isSubmitting } } =
+  const { register, handleSubmit, watch, reset, setValue, formState: { errors, isSubmitting } } =
     // React Hook Form is intentionally used as the form state library.
     // oxlint-disable-next-line react/incompatible-library
     useForm<FormValues>({
@@ -57,7 +52,14 @@ export function TransactionForm({ initial, onSubmit }: Props) {
   }, [initial, reset]);
 
   const type = watch('type');
+  const currentCategory = watch('category');
   const categories = type === 'income' ? incomeCategories : expenseCategories;
+
+  useEffect(() => {
+    if (currentCategory && !(categories as readonly string[]).includes(currentCategory)) {
+      setValue('category', '');
+    }
+  }, [categories, currentCategory, setValue]);
 
   return (
     <form className="transaction-form" onSubmit={handleSubmit(async (values) => {

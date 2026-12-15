@@ -1,21 +1,50 @@
 # Personal Finance Tracker
 
-A responsive full-stack personal finance tracker built with React, TypeScript,
-Express, MongoDB, and free/open-source tools.
+A responsive full-stack personal finance tracker (**Pennywise**) built with React, TypeScript, Express, MongoDB, and Tailwind CSS.
+
+**Live Demo:** [Frontend App](https://personal-finance-tracker-psi-azure.vercel.app) · [API Health](https://personal-finance-api-tau.vercel.app/api/health) · [Repository](https://github.com/Ahusan20/personal-finance-tracker)
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS, React Router, Context API |
+| Forms & Validation | React Hook Form, Zod |
+| Charts & Icons | Recharts, Lucide React, React Hot Toast |
+| Backend | Node.js, Express 5, TypeScript, Helmet, Express Rate Limit |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT in HTTP-only cookies, bcrypt (12 rounds) |
+| Exports & Email | PDFKit, Nodemailer |
+| Testing & CI | Vitest, Supertest, React Testing Library, Oxlint, GitHub Actions |
+| Deployment | Vercel (Frontend & Serverless API), MongoDB Atlas |
+
+## Screenshots
+
+### Dashboard & Charts
+![Dashboard overview](docs/screenshots/dashboard.png)
+
+### Transactions, Filters & History
+![Transactions and filters](docs/screenshots/transactions.png)
+
+### Monthly Budgets & Progress
+![Monthly budgets](docs/screenshots/budgets.png)
+
+### Mobile Responsive Layout & Account Menu
+![Mobile dashboard](docs/screenshots/mobile-dashboard.png)
 
 ## Features
 
 - Secure registration, login, logout, and protected routes
-- Income and expense transaction CRUD
-- Category selection, notes, dates, and transaction filtering
-- Dashboard totals for income, expenses, and balance
+- Personalized dashboard greeting and reusable summary cards for income, expenses, and balance
+- Income and expense transaction CRUD with category validation, notes, and dates
+- Date-range, category, type, and sort filters across both Transactions and Dashboard charts, plus pagination
 - Monthly category budgets with spending progress and over-budget alerts
-- Category expense pie chart and monthly trend bar chart
-- Responsive mobile/tablet/desktop layouts
+- Interactive category expense pie chart and monthly trend bar chart
+- Responsive mobile, tablet, and desktop layouts with accessible mobile account/logout controls
 - Loading, empty, validation, error, confirmation, and toast states
 - User-scoped database queries
 - Public Contact Us page with validated, rate-limited submissions
-- CSV and PDF transaction exports
+- Filtered CSV and PDF transaction exports
 - Monthly email reports with per-user opt-in
 - Daily, weekly, and monthly recurring transactions
 - Installable PWA with offline app shell caching
@@ -192,9 +221,9 @@ the Atlas network-access allowlist.
 - Root directory: `client`
 - Build: `npm run build`
 - Output: `dist`
-- Set `VITE_API_URL` to the deployed backend URL ending in `/api`.
+- Set `VITE_API_URL` to `/api` (recommended — `client/vercel.json` proxies `/api/*` to the backend so HTTP-only auth cookies stay same-origin) or to the deployed backend URL ending in `/api`.
 
-For cross-site frontend/backend deployments, set `COOKIE_SAME_SITE=none`,
+For direct cross-site frontend/backend deployments, set `COOKIE_SAME_SITE=none`,
 `COOKIE_SECURE=true`, and configure `CLIENT_ORIGIN` to the exact frontend URL.
 
 ## Money handling

@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import request from 'supertest';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -43,7 +44,13 @@ vi.mock('../src/services/transactionService.js', () => ({
   }),
   updateTransaction: vi.fn(),
   deleteTransaction: vi.fn(),
-  dashboardSummary: vi.fn(),
+  dashboardSummary: vi.fn().mockResolvedValue({
+    income: 0,
+    expenses: 1250,
+    balance: -1250,
+    categoryExpenses: [{ name: 'Food', value: 1250 }],
+    monthly: [{ month: '2026-12', income: 0, expenses: 1250 }],
+  }),
 }));
 
 vi.mock('../src/services/contactService.js', () => ({
@@ -148,5 +155,56 @@ describe('Personal Finance API', () => {
     });
     expect(response.status).toBe(200);
     expect(response.body.user.monthlyReportEnabled).toBe(true);
+  });
+
+  it('allows logout without an active cookie', async () => {
+    const response = await request(app).post('/api/auth/logout');
+    expect(response.status).toBe(204);
+  });
+
+  it('returns 400 for invalid resource ids and malformed JSON', async () => {
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send({
+      name: 'Error User',
+      email: 'error-user@example.com',
+      password: 'password123',
+    });
+
+    const { deleteTransaction } = await import('../src/services/transactionService.js');
+    vi.mocked(deleteTransaction).mockRejectedValueOnce(
+      new mongoose.Error.CastError('ObjectId', 'not-an-id', '_id'),
+    );
+    const badId = await agent.delete('/api/transactions/not-an-id');
+    expect(badId.status).toBe(400);
+    expect(badId.body.error.code).toBe('INVALID_ID');
+
+    const badJson = await agent
+      .post('/api/transactions')
+      .set('Content-Type', 'application/json')
+      .send('{invalid');
+    expect(badJson.status).toBe(400);
+    expect(badJson.body.error.code).toBe('INVALID_JSON');
+  });
+
+  it('forwards filter query parameters to dashboard summary', async () => {
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send({
+      name: 'Filter User',
+      email: 'filter-user@example.com',
+      password: 'password123',
+    });
+
+    const response = await agent.get(
+      '/api/transactions/dashboard?type=expense&category=Food&from=2026-12-01&to=2026-12-31',
+    );
+    expect(response.status).toBe(200);
+
+    const { dashboardSummary } = await import('../src/services/transactionService.js');
+    expect(dashboardSummary).toHaveBeenCalledWith('user-1', {
+      type: 'expense',
+      category: 'Food',
+      from: '2026-12-01',
+      to: '2026-12-31',
+    });
   });
 });

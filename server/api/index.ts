@@ -8,7 +8,13 @@ export default async function handler(
   req: VercelRequest,
   res: VercelResponse,
 ): Promise<void> {
-  databaseConnection ??= connectDatabase();
-  await databaseConnection;
+  try {
+    databaseConnection ??= connectDatabase();
+    await databaseConnection;
+  } catch (error) {
+    // Allow subsequent requests to retry if a cold-start connection fails.
+    databaseConnection = undefined;
+    throw error;
+  }
   app(req, res);
 }

@@ -19,13 +19,10 @@ const transactionExpenseCategories = categories.filter(
   (category) => !incomeCategories.includes(category),
 );
 
-export const transactionSchema = z.object({
-  type: z.enum(['income', 'expense']),
-  amountInMinorUnits: z.number().int().positive(),
-  category: z.enum(categories),
-  note: z.string().trim().max(250).default(''),
-  date: z.string().datetime(),
-}).superRefine((value, context) => {
+function validateCategoryForType(
+  value: { type: 'income' | 'expense'; category: string },
+  context: z.RefinementCtx,
+): void {
   const allowed = value.type === 'income' ? incomeCategories : transactionExpenseCategories;
   if (!allowed.includes(value.category)) {
     context.addIssue({
@@ -34,13 +31,24 @@ export const transactionSchema = z.object({
       message: `Category does not match ${value.type}.`,
     });
   }
-});
+}
 
-export const transactionQuerySchema = z.object({
+export const transactionSchema = z.object({
+  type: z.enum(['income', 'expense']),
+  amountInMinorUnits: z.number().int().positive(),
+  category: z.enum(categories),
+  note: z.string().trim().max(250).default(''),
+  date: z.string().datetime(),
+}).superRefine(validateCategoryForType);
+
+export const dashboardQuerySchema = z.object({
   from: z.string().date().optional(),
   to: z.string().date().optional(),
   category: z.enum(categories).optional(),
   type: z.enum(['income', 'expense']).optional(),
+});
+
+export const transactionQuerySchema = dashboardQuerySchema.extend({
   sort: z.enum(['date_desc', 'date_asc']).default('date_desc'),
   page: z.coerce.number().int().positive().default(1),
   limit: z.coerce.number().int().positive().max(100).default(20),
@@ -71,4 +79,4 @@ export const recurringSchema = z.object({
   note: z.string().trim().max(250).default(''),
   frequency: z.enum(recurringFrequencies),
   nextRun: z.string().datetime(),
-});
+}).superRefine(validateCategoryForType);

@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { ZodError } from 'zod';
 import { HttpError } from '../utils/httpError.js';
 
@@ -18,6 +19,20 @@ export function errorHandler(
     );
     res.status(400).json({
       error: { code: 'VALIDATION_ERROR', message: 'The request is invalid.', fields },
+    });
+    return;
+  }
+
+  if (error instanceof mongoose.Error.CastError) {
+    res.status(400).json({
+      error: { code: 'INVALID_ID', message: 'Invalid resource identifier.' },
+    });
+    return;
+  }
+
+  if (error instanceof SyntaxError && 'body' in error) {
+    res.status(400).json({
+      error: { code: 'INVALID_JSON', message: 'Malformed JSON request body.' },
     });
     return;
   }

@@ -6,7 +6,11 @@ import {
   listTransactions,
   updateTransaction,
 } from '../services/transactionService.js';
-import { transactionQuerySchema, transactionSchema } from '../utils/validation.js';
+import {
+  dashboardQuerySchema,
+  transactionQuerySchema,
+  transactionSchema,
+} from '../utils/validation.js';
 import { getAuthenticatedUserId } from '../utils/auth.js';
 
 export async function createController(req: Request, res: Response, next: NextFunction) {
@@ -53,7 +57,8 @@ export async function deleteController(req: Request, res: Response, next: NextFu
 
 export async function dashboardController(req: Request, res: Response, next: NextFunction) {
   try {
-    res.json(await dashboardSummary(getAuthenticatedUserId(req)));
+    const query = dashboardQuerySchema.parse(req.query);
+    res.json(await dashboardSummary(getAuthenticatedUserId(req), query));
   } catch (error) {
     next(error);
   }

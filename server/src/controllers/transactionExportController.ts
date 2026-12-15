@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import PDFDocument from 'pdfkit';
 import { getAuthenticatedUserId } from '../utils/auth.js';
 import { listTransactions } from '../services/transactionService.js';
+import { dashboardQuerySchema } from '../utils/validation.js';
 
 type ExportTransaction = {
   type: 'income' | 'expense';
@@ -17,8 +18,11 @@ function csvValue(value: string | number): string {
 }
 
 async function exportItems(req: Request): Promise<ExportTransaction[]> {
+  const filters = dashboardQuerySchema.parse(req.query);
+  const sort = req.query.sort === 'date_asc' ? 'date_asc' : 'date_desc';
   const result = await listTransactions(getAuthenticatedUserId(req), {
-    sort: 'date_desc',
+    ...filters,
+    sort,
     page: 1,
     limit: 1000,
   });

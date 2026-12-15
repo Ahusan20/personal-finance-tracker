@@ -10,23 +10,20 @@ export type TransactionInput = {
   date: string;
 };
 
-export async function createTransaction(userId: string, input: TransactionInput) {
-  return Transaction.create({ ...input, date: new Date(input.date), userId });
-}
+export type TransactionFilterQuery = {
+  from?: string;
+  to?: string;
+  category?: string;
+  type?: 'income' | 'expense';
+};
 
-export async function listTransactions(
+function buildTransactionFilter(
   userId: string,
-  query: {
-    from?: string;
-    to?: string;
-    category?: string;
-    type?: 'income' | 'expense';
-    sort: 'date_desc' | 'date_asc';
-    page: number;
-    limit: number;
-  },
-) {
-  const filter: Record<string, unknown> = { userId: new mongoose.Types.ObjectId(userId) };
+  query: TransactionFilterQuery,
+): Record<string, unknown> {
+  const filter: Record<string, unknown> = {
+    userId: new mongoose.Types.ObjectId(userId),
+  };
   if (query.category) filter.category = query.category;
   if (query.type) filter.type = query.type;
   if (query.from || query.to) {
@@ -35,6 +32,22 @@ export async function listTransactions(
     if (query.to) date.$lte = new Date(`${query.to}T23:59:59.999Z`);
     filter.date = date;
   }
+  return filter;
+}
+
+export async function createTransaction(userId: string, input: TransactionInput) {
+  return Transaction.create({ ...input, date: new Date(input.date), userId });
+}
+
+export async function listTransactions(
+  userId: string,
+  query: TransactionFilterQuery & {
+    sort: 'date_desc' | 'date_asc';
+    page: number;
+    limit: number;
+  },
+) {
+  const filter = buildTransactionFilter(userId, query);
 
   const [items, total] = await Promise.all([
     Transaction.find(filter)
@@ -75,49 +88,55 @@ export async function deleteTransaction(userId: string, id: string): Promise<voi
   if (!item) throw new HttpError(404, 'Transaction was not found.', 'NOT_FOUND');
 }
 
-export async function dashboardSummary(userId: string) {
-  const [summary] = await Transaction.aggregate([
-    { $match: { userId: new mongoose.Types.ObjectId(userId) } },
-    {
-      $group: {
-        _id: null,
-        income: {
-          $sum: {
-            $cond: [{ $eq: ['$type', 'income'] }, '$amountInMinorUnits', 0],
+export async function dashboardSummary(
+  userId: string,
+  query: TransactionFilterQuery = {},
+) {
+  const match = buildTransactionFilter(userId, query);
+  const expenseMatch =
+    query.type === 'income'
+      ? null
+      : buildTransactionFilter(userId, { ...query, type: 'expense' });
+
+  const [[summary], categoryExpenses, monthly] = await Promise.all([
+    Transaction.aggregate([
+      { $match: match },
+      {
+        $group: {
+          _id: null,
+          income: {
+            $sum: {
+              $cond: [{ $eq: ['$type', 'income'] }, '$amountInMinorUnits', 0],
+            },
+          },
+          expenses: {
+            $sum: {
+              $cond: [{ $eq: ['$type', 'expense'] }, '$amountInMinorUnits', 0],
+            },
           },
         },
-        expenses: {
-          $sum: {
-            $cond: [{ $eq: ['$type', 'expense'] }, '$amountInMinorUnits', 0],
+      },
+    ]),
+    expenseMatch
+      ? Transaction.aggregate([
+          { $match: expenseMatch },
+          { $group: { _id: '$category', value: { $sum: '$amountInMinorUnits' } } },
+          { $sort: { value: -1 } },
+        ])
+      : Promise.resolve([]),
+    Transaction.aggregate([
+      { $match: match },
+      {
+        $group: {
+          _id: {
+            month: { $dateToString: { format: '%Y-%m', date: '$date' } },
+            type: '$type',
           },
+          value: { $sum: '$amountInMinorUnits' },
         },
       },
-    },
-  ]);
-
-  const categoryExpenses = await Transaction.aggregate([
-    {
-      $match: {
-        userId: new mongoose.Types.ObjectId(userId),
-        type: 'expense',
-      },
-    },
-    { $group: { _id: '$category', value: { $sum: '$amountInMinorUnits' } } },
-    { $sort: { value: -1 } },
-  ]);
-
-  const monthly = await Transaction.aggregate([
-    { $match: { userId: new mongoose.Types.ObjectId(userId) } },
-    {
-      $group: {
-        _id: {
-          month: { $dateToString: { format: '%Y-%m', date: '$date' } },
-          type: '$type',
-        },
-        value: { $sum: '$amountInMinorUnits' },
-      },
-    },
-    { $sort: { '_id.month': 1 } },
+      { $sort: { '_id.month': 1 } },
+    ]),
   ]);
 
   const monthMap = new Map<string, { month: string; income: number; expenses: number }>();

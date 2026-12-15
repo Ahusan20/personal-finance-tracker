@@ -2,23 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { api, errorMessage } from '../api/client';
 import type { BudgetProgress } from '../types';
-
-const expenseCategories = [
-  'Housing',
-  'Food',
-  'Transport',
-  'Utilities',
-  'Health',
-  'Entertainment',
-  'Education',
-  'Shopping',
-  'Other Expense',
-];
-
-const formatMoney = (value: number) => new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-}).format(value / 100);
+import { expenseCategories, formatMoney } from '../utils/finance';
 
 export function Budgets() {
   const [month, setMonth] = useState(

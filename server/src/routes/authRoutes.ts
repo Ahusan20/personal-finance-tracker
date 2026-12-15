@@ -11,6 +11,6 @@ import { requireAuth } from '../middleware/auth.js';
 export const authRoutes = Router();
 authRoutes.post('/register', registerController);
 authRoutes.post('/login', loginController);
-authRoutes.post('/logout', requireAuth, logoutController);
+authRoutes.post('/logout', logoutController);
 authRoutes.get('/me', requireAuth, meController);
 authRoutes.patch('/monthly-report', requireAuth, monthlyReportController);

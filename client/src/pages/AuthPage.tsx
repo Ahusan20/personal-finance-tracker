@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, Link, useLocation } from 'react-router-dom';
 import { z } from 'zod';
 import { errorMessage } from '../api/client';
 import { useAuth } from '../context/useAuth';
@@ -66,10 +66,10 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             {mode === 'login' ? 'Sign in' : 'Create account'}
           </button>
         </form>
-        <a href={mode === 'login' ? '/register' : '/login'}>
+        <Link to={mode === 'login' ? '/register' : '/login'}>
           {mode === 'login' ? 'Need an account? Register' : 'Already registered? Sign in'}
-        </a>
-        <a href="/contact">Contact us</a>
+        </Link>
+        <Link to="/contact">Contact us</Link>
         {location.pathname === '/login' && <span className="demo-note">Secure cookie authentication</span>}
       </section>
     </div>
