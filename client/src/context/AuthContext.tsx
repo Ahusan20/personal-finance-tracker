@@ -5,13 +5,17 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { useLocation } from 'react-router-dom';
 import { api } from '../api/client';
 import type { User } from '../types';
 import { AuthContext } from './auth-context';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const location = useLocation();
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(
+    () => location.pathname !== '/contact',
+  );
 
   const refresh = useCallback(async () => {
     try {
@@ -27,10 +31,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (location.pathname === '/contact') return;
     // Auth bootstrap is an asynchronous external-system synchronization.
     // oxlint-disable-next-line react/set-state-in-effect
     void refresh();
-  }, [refresh]);
+  }, [location.pathname, refresh]);
 
   const login = async (email: string, password: string) => {
     const response = await api.post<{ user: User }>('/auth/login', { email, password });
