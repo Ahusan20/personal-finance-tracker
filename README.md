@@ -14,6 +14,7 @@ Express, MongoDB, and free/open-source tools.
 - Responsive mobile/tablet/desktop layouts
 - Loading, empty, validation, error, confirmation, and toast states
 - User-scoped database queries
+- Public Contact Us page with validated, rate-limited submissions
 
 ## Architecture
 
@@ -110,6 +111,8 @@ POST /api/auth/login
 POST /api/auth/logout
 GET  /api/auth/me
 
+POST   /api/contact
+
 GET    /api/budgets/progress?month=YYYY-MM
 POST   /api/budgets
 PATCH  /api/budgets/:id
@@ -136,7 +139,8 @@ Transaction filters:
 - Frontend: Vitest + React Testing Library
 - Tests cover registration/authentication, protected routes, transaction creation,
   transaction listing, form conversion to integer minor units, real MongoDB
-  budget calculations, dashboard totals, and cross-user isolation.
+  budget calculations, dashboard totals, cross-user isolation, and contact
+  submission persistence.
 
 GitHub Actions runs lint, type checks, tests, and production builds on every push
 and pull request. The test job uses a MongoDB 7 service container for real
@@ -187,6 +191,8 @@ submission and formatted for display.
 - Every transaction query is scoped by authenticated user ID.
 - CORS, Helmet, request-size limits, and rate limiting are enabled.
 - Secrets are read from environment variables and excluded by `.gitignore`.
+- Contact submissions are stored in MongoDB and protected by validation,
+  request-rate limiting, and a honeypot field.
 
 ## Bonus backlog
 

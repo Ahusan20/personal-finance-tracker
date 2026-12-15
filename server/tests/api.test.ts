@@ -33,6 +33,13 @@ vi.mock('../src/services/transactionService.js', () => ({
   dashboardSummary: vi.fn(),
 }));
 
+vi.mock('../src/services/contactService.js', () => ({
+  createContactSubmission: vi.fn().mockResolvedValue({
+    _id: 'contact-1',
+    status: 'new',
+  }),
+}));
+
 let app: typeof import('../src/app.js').app;
 
 beforeAll(async () => {
@@ -75,5 +82,17 @@ describe('Personal Finance API', () => {
   it('rejects protected routes without authentication', async () => {
     const response = await request(app).get('/api/transactions');
     expect(response.status).toBe(401);
+  });
+
+  it('stores a public contact submission', async () => {
+    const response = await request(app).post('/api/contact').send({
+      name: 'Contact User',
+      email: 'contact@example.com',
+      subject: 'Question about budgets',
+      message: 'How do monthly budgets calculate progress?',
+      website: '',
+    });
+    expect(response.status).toBe(201);
+    expect(response.body.message).toContain('received');
   });
 });

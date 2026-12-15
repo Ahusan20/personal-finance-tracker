@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Budget } from '../src/models/Budget.js';
+import { ContactSubmission } from '../src/models/ContactSubmission.js';
 import { Transaction } from '../src/models/Transaction.js';
 import { User } from '../src/models/User.js';
 import { budgetProgress } from '../src/services/budgetService.js';
@@ -12,6 +13,7 @@ import {
   updateTransaction,
 } from '../src/services/transactionService.js';
 import { HttpError } from '../src/utils/httpError.js';
+import { createContactSubmission } from '../src/services/contactService.js';
 
 const mongoUri =
   process.env.TEST_MONGODB_URI ?? 'mongodb://127.0.0.1:27017/personal_finance_test';
@@ -25,6 +27,7 @@ beforeEach(async () => {
     User.deleteMany({}),
     Transaction.deleteMany({}),
     Budget.deleteMany({}),
+    ContactSubmission.deleteMany({}),
   ]);
 });
 
@@ -128,5 +131,21 @@ describe('database-backed finance services', () => {
     })).rejects.toBeInstanceOf(HttpError);
     await expect(deleteTransaction(secondId, firstTransaction!._id.toString()))
       .rejects.toBeInstanceOf(HttpError);
+  });
+
+  it('stores a contact submission for review', async () => {
+    const submission = await createContactSubmission({
+      name: 'Contact User',
+      email: 'contact@example.com',
+      subject: 'Budget question',
+      message: 'How do monthly budgets calculate progress?',
+    });
+
+    expect(submission).toMatchObject({
+      name: 'Contact User',
+      email: 'contact@example.com',
+      subject: 'Budget question',
+      status: 'new',
+    });
   });
 });

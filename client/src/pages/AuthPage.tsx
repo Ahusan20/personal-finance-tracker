@@ -69,6 +69,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         <a href={mode === 'login' ? '/register' : '/login'}>
           {mode === 'login' ? 'Need an account? Register' : 'Already registered? Sign in'}
         </a>
+        <a href="/contact">Contact us</a>
         {location.pathname === '/login' && <span className="demo-note">Secure cookie authentication</span>}
       </section>
     </div>
