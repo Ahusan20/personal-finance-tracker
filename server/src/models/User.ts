@@ -12,6 +12,7 @@ const userSchema = new mongoose.Schema(
       index: true,
     },
     passwordHash: { type: String, required: true, select: false },
+    monthlyReportEnabled: { type: Boolean, default: true },
   },
   { timestamps: true },
 );

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { categories } from '../models/Transaction.js';
 import { expenseCategories as budgetExpenseCategories } from '../models/Budget.js';
+import { recurringFrequencies } from '../models/RecurringTransaction.js';
 
 export const registerSchema = z.object({
   name: z.string().trim().min(2).max(50),
@@ -61,4 +62,13 @@ export const contactSchema = z.object({
   subject: z.string().trim().min(3).max(120),
   message: z.string().trim().min(10).max(2000),
   website: z.string().max(0).optional(),
+});
+
+export const recurringSchema = z.object({
+  type: z.enum(['income', 'expense']),
+  amountInMinorUnits: z.number().int().positive(),
+  category: z.enum(categories),
+  note: z.string().trim().max(250).default(''),
+  frequency: z.enum(recurringFrequencies),
+  nextRun: z.string().datetime(),
 });

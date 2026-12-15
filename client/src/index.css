@@ -49,6 +49,27 @@ textarea:focus-visible {
   background: transparent; padding: 8px 0; transition: color .18s ease;
 }
 .sidebar-user button:hover { color: #fda4af; }
+.report-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a8c2b9;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.report-toggle input {
+  accent-color: #34d399;
+}
+.install-button,
+.theme-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: #a8c2b9;
+  padding: 8px 0;
+}
 
 .page { max-width: 1180px; margin: 0 auto; padding: 42px 32px 64px; }
 .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
@@ -83,6 +104,38 @@ textarea:focus-visible {
 .empty { color: #6d7d77; padding: 32px 0; text-align: center; }
 
 .transaction-layout { display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start; }
+.recurring-section { margin-top: 22px; }
+.recurring-panel { max-width: 100%; }
+.recurring-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #e5ebe8;
+}
+.recurring-list article {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+}
+.recurring-list article > div { display: grid; gap: 3px; }
+.recurring-list article span { color: #6d7d77; font-size: .84rem; }
+.recurring-list article button {
+  border: 0;
+  background: transparent;
+  color: #d14343;
+}
+.export-actions { display: flex; gap: 8px; }
+.export-actions button {
+  border: 1px solid #d5ddd9;
+  border-radius: 10px;
+  background: white;
+  color: #087c61;
+  padding: 9px 12px;
+  font-weight: 700;
+}
 .transaction-form { display: grid; gap: 14px; }
 .field { display: grid; gap: 6px; }
 .field label { font-size: .9rem; font-weight: 650; }
@@ -323,8 +376,8 @@ textarea:focus-visible {
   .contact-field-row { grid-template-columns: 1fr; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+ :root[data-theme='dark'] {
+  & {
     color-scheme: dark;
     color: #e5eee9;
     background: #07110e;
@@ -475,4 +528,13 @@ textarea:focus-visible {
   .recharts-cartesian-grid-vertical line { stroke: #29443b; }
   .recharts-text { fill: #91a69d; }
   .recharts-default-legend { color: #91a69d; }
+
+  .recurring-list { border-color: #29443b; }
+  .recurring-list article span { color: #91a69d; }
+  .recurring-list article button { color: #ff8d86; }
+  .export-actions button {
+    background: #0f1d19;
+    border-color: #29443b;
+    color: #70ddb9;
+  }
 }

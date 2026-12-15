@@ -11,5 +11,15 @@
       "source": "/(.*)",
       "destination": "/api/index.ts"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/recurring/process",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/reports/monthly/send",
+      "schedule": "0 9 1 * *"
+    }
   ]
 }

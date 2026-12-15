@@ -13,6 +13,7 @@ export type User = {
   id: string;
   name: string;
   email: string;
+  monthlyReportEnabled: boolean;
 };
 
 export type DashboardData = {
@@ -32,4 +33,15 @@ export type BudgetProgress = {
   percentage: number;
   isOverBudget: boolean;
   month: string;
+};
+
+export type RecurringTransaction = {
+  _id: string;
+  type: TransactionType;
+  amountInMinorUnits: number;
+  category: string;
+  note: string;
+  frequency: 'daily' | 'weekly' | 'monthly';
+  nextRun: string;
+  active: boolean;
 };

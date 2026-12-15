@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { api, errorMessage } from '../api/client';
 import { TransactionForm } from '../components/TransactionForm';
+import { RecurringPanel } from '../components/RecurringPanel';
 import type { Transaction, TransactionType } from '../types';
 
 type Input = {
@@ -60,6 +61,23 @@ export function Transactions() {
     }
   };
 
+  const downloadExport = async (format: 'csv' | 'pdf') => {
+    try {
+      const response = await api.get(`/transactions/export.${format}`, {
+        responseType: 'blob',
+      });
+      const url = URL.createObjectURL(response.data);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `pennywise-transactions.${format}`;
+      link.click();
+      URL.revokeObjectURL(url);
+      toast.success(`${format.toUpperCase()} export ready`);
+    } catch (reason) {
+      toast.error(errorMessage(reason));
+    }
+  };
+
   return (
     <div className="page">
       <header className="page-header">
@@ -69,6 +87,10 @@ export function Transactions() {
           <option value="income">Income</option>
           <option value="expense">Expenses</option>
         </select>
+        <div className="export-actions">
+          <button type="button" onClick={() => void downloadExport('csv')}>Export CSV</button>
+          <button type="button" onClick={() => void downloadExport('pdf')}>Export PDF</button>
+        </div>
       </header>
       <div className="transaction-layout">
         <section className="card">
@@ -88,6 +110,9 @@ export function Transactions() {
                   <div className="row-actions">
                     <button onClick={() => setEditing(item)}>Edit</button>
                     <button onClick={() => void remove(item._id)}>Delete</button>
+                  </div>
+                  <div className="recurring-section">
+                    <RecurringPanel />
                   </div>
                 </div>
               ))}

@@ -4,14 +4,25 @@ import { env } from '../config/env.js';
 import { User } from '../models/User.js';
 import { HttpError } from '../utils/httpError.js';
 
-export type PublicUser = { id: string; name: string; email: string };
+export type PublicUser = {
+  id: string;
+  name: string;
+  email: string;
+  monthlyReportEnabled: boolean;
+};
 
 export function publicUser(user: {
   _id: { toString(): string };
   name: string;
   email: string;
+  monthlyReportEnabled?: boolean;
 }): PublicUser {
-  return { id: user._id.toString(), name: user.name, email: user.email };
+  return {
+    id: user._id.toString(),
+    name: user.name,
+    email: user.email,
+    monthlyReportEnabled: user.monthlyReportEnabled ?? true,
+  };
 }
 
 export function createToken(userId: string): string {
@@ -43,5 +54,17 @@ export async function login(email: string, password: string): Promise<PublicUser
 
 export async function findUserById(id: string): Promise<PublicUser | null> {
   const user = await User.findById(id);
+  return user ? publicUser(user) : null;
+}
+
+export async function updateMonthlyReportPreference(
+  id: string,
+  enabled: boolean,
+): Promise<PublicUser | null> {
+  const user = await User.findByIdAndUpdate(
+    id,
+    { monthlyReportEnabled: enabled },
+    { returnDocument: 'after' },
+  );
   return user ? publicUser(user) : null;
 }

@@ -1,6 +1,12 @@
 import type { NextFunction, Request, Response } from 'express';
 import { env } from '../config/env.js';
-import { createToken, findUserById, login, register } from '../services/authService.js';
+import {
+  createToken,
+  findUserById,
+  login,
+  register,
+  updateMonthlyReportPreference,
+} from '../services/authService.js';
 import { loginSchema, registerSchema } from '../utils/validation.js';
 import { getAuthenticatedUserId } from '../utils/auth.js';
 
@@ -50,6 +56,28 @@ export async function meController(req: Request, res: Response, next: NextFuncti
   try {
     const user = await findUserById(getAuthenticatedUserId(req));
     if (!user) return res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Authentication required.' } });
+    res.json({ user });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function monthlyReportController(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const enabled = req.body?.enabled === true;
+    const user = await updateMonthlyReportPreference(
+      getAuthenticatedUserId(req),
+      enabled,
+    );
+    if (!user) {
+      return res.status(401).json({
+        error: { code: 'UNAUTHORIZED', message: 'Authentication required.' },
+      });
+    }
     res.json({ user });
   } catch (error) {
     next(error);

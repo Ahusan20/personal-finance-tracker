@@ -1,7 +1,6 @@
 import { ContactSubmission } from '../models/ContactSubmission.js';
-import nodemailer from 'nodemailer';
 import { env } from '../config/env.js';
-import { HttpError } from '../utils/httpError.js';
+import { escapeHtml, sendMail } from './mailService.js';
 
 export type ContactInput = {
   name: string;
@@ -15,26 +14,10 @@ export async function createContactSubmission(input: ContactInput) {
 }
 
 export async function sendContactEmail(input: ContactInput): Promise<void> {
-  if (!env.supportEmail || !env.supportEmailPass) {
-    throw new HttpError(
-      503,
-      'Email delivery is not configured. Please try again later.',
-      'EMAIL_NOT_CONFIGURED',
-    );
+  if (!env.supportEmail) {
+    throw new Error('SUPPORT_EMAIL is not configured.');
   }
-
-  const transporter = nodemailer.createTransport({
-    host: env.smtpHost,
-    port: env.smtpPort,
-    secure: env.smtpPort === 465,
-    auth: {
-      user: env.supportEmail,
-      pass: env.supportEmailPass,
-    },
-  });
-
-  await transporter.sendMail({
-    from: `"Pennywise Contact" <${env.supportEmail}>`,
+  await sendMail({
     to: env.supportEmail,
     replyTo: input.email,
     subject: `[Pennywise] ${input.subject}`,
@@ -53,7 +36,6 @@ export async function sendContactEmail(input: ContactInput): Promise<void> {
     ].join(''),
   });
 }
-
 export async function updateContactEmailStatus(
   id: string,
   status: 'sent' | 'failed',
@@ -65,13 +47,4 @@ export async function updateContactEmailStatus(
       ? { emailSentAt: new Date(), $unset: { emailError: 1 } }
       : { emailError: error?.slice(0, 500) }),
   });
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }

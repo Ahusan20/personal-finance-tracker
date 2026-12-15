@@ -15,6 +15,11 @@ Express, MongoDB, and free/open-source tools.
 - Loading, empty, validation, error, confirmation, and toast states
 - User-scoped database queries
 - Public Contact Us page with validated, rate-limited submissions
+- CSV and PDF transaction exports
+- Monthly email reports with per-user opt-in
+- Daily, weekly, and monthly recurring transactions
+- Installable PWA with offline app shell caching
+- Manual light/dark theme toggle with system-default fallback
 
 ## Architecture
 
@@ -100,6 +105,7 @@ npm run lint
 | `SUPPORT_EMAIL_PASS` | Gmail app password for SMTP |
 | `SMTP_HOST` | SMTP host; defaults to `smtp.gmail.com` |
 | `SMTP_PORT` | SMTP port; defaults to `465` |
+| `CRON_SECRET` | Bearer secret for recurring/report cron endpoints |
 
 ### Client
 
@@ -116,6 +122,15 @@ POST /api/auth/logout
 GET  /api/auth/me
 
 POST   /api/contact
+
+GET    /api/transactions/export.csv
+GET    /api/transactions/export.pdf
+
+GET    /api/recurring
+POST   /api/recurring
+DELETE /api/recurring/:id
+
+PATCH  /api/auth/monthly-report
 
 GET    /api/budgets/progress?month=YYYY-MM
 POST   /api/budgets
@@ -199,9 +214,10 @@ submission and formatted for display.
   request-rate limiting, and a honeypot field.
 - Successful submissions are emailed to `SUPPORT_EMAIL`. Use a Gmail app password,
   not the normal account password.
+- Recurring transactions are processed daily by Vercel Cron.
+- Monthly reports are sent on the first day of each month by Vercel Cron.
 
 ## Bonus backlog
 
-Recurring transactions, CSV/PDF export, monthly email reports, PWA support,
-dark mode, receipt OCR, multi-currency support, and savings goals are not part
-of the MVP.
+Receipt OCR, multi-currency support, and savings goals remain optional
+post-MVP ideas.

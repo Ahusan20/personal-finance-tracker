@@ -8,6 +8,8 @@ import { errorHandler, notFound } from './middleware/error.js';
 import { authRoutes } from './routes/authRoutes.js';
 import { budgetRoutes } from './routes/budgetRoutes.js';
 import { contactRoutes } from './routes/contactRoutes.js';
+import { recurringRoutes } from './routes/recurringRoutes.js';
+import { reportRoutes } from './routes/reportRoutes.js';
 import { transactionRoutes } from './routes/transactionRoutes.js';
 
 export const app = express();
@@ -26,6 +28,8 @@ app.use(
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/budgets', budgetRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/recurring', recurringRoutes);
+app.use('/api/reports', reportRoutes);
 app.get('/', (_req, res) => res.json({ status: 'ok', service: 'personal-finance-api' }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 

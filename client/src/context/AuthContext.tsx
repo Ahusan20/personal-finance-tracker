@@ -56,8 +56,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
+  const setMonthlyReportEnabled = async (enabled: boolean) => {
+    const response = await api.patch<{ user: User }>('/auth/monthly-report', {
+      enabled,
+    });
+    setUser(response.data.user);
+  };
+
   const value = useMemo(
-    () => ({ user, loading, login, register, logout }),
+    () => ({
+      user,
+      loading,
+      login,
+      register,
+      logout,
+      setMonthlyReportEnabled,
+    }),
     [user, loading],
   );
 

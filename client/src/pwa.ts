@@ -1,0 +1,7 @@
+export function registerServiceWorker(): void {
+  if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    window.addEventListener('load', () => {
+      void navigator.serviceWorker.register('/sw.js');
+    });
+  }
+}

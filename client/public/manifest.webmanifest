@@ -1,0 +1,31 @@
+{
+  "name": "Pennywise — Personal Finance Tracker",
+  "short_name": "Pennywise",
+  "description": "Track income, expenses, budgets, and recurring transactions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07110E",
+  "theme_color": "#0D251E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/pennywise-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pennywise-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pennywise-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

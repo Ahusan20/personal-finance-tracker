@@ -3,7 +3,12 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../src/services/authService.js', async () => {
   const jwt = await import('jsonwebtoken');
-  const user = { id: 'user-1', name: 'Test User', email: 'test@example.com' };
+  const user = {
+    id: 'user-1',
+    name: 'Test User',
+    email: 'test@example.com',
+    monthlyReportEnabled: true,
+  };
   return {
     createToken: () => jwt.sign({}, process.env.JWT_SECRET!, {
       subject: user.id,
@@ -12,6 +17,7 @@ vi.mock('../src/services/authService.js', async () => {
     register: vi.fn().mockResolvedValue(user),
     login: vi.fn().mockResolvedValue(user),
     findUserById: vi.fn().mockResolvedValue(user),
+    updateMonthlyReportPreference: vi.fn().mockResolvedValue(user),
   };
 });
 
@@ -25,7 +31,14 @@ vi.mock('../src/services/transactionService.js', () => ({
     date: '2026-12-15T12:00:00.000Z',
   }),
   listTransactions: vi.fn().mockResolvedValue({
-    items: [{ _id: 'transaction-1', note: 'Groceries' }],
+    items: [{
+      _id: 'transaction-1',
+      type: 'expense',
+      amountInMinorUnits: 1250,
+      category: 'Food',
+      note: 'Groceries',
+      date: '2026-12-15T12:00:00.000Z',
+    }],
     pagination: { page: 1, limit: 20, total: 1, totalPages: 1 },
   }),
   updateTransaction: vi.fn(),
@@ -96,5 +109,44 @@ describe('Personal Finance API', () => {
     });
     expect(response.status).toBe(201);
     expect(response.body.message).toContain('sent');
+  });
+
+  it('exports transactions as CSV', async () => {
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send({
+      name: 'Export User',
+      email: 'export@example.com',
+      password: 'password123',
+    });
+    const response = await agent.get('/api/transactions/export.csv');
+    expect(response.status).toBe(200);
+    expect(response.headers['content-type']).toContain('text/csv');
+    expect(response.text).toContain('Groceries');
+  });
+
+  it('exports transactions as PDF', async () => {
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send({
+      name: 'PDF Export User',
+      email: 'pdf-export@example.com',
+      password: 'password123',
+    });
+    const response = await agent.get('/api/transactions/export.pdf');
+    expect(response.status).toBe(200);
+    expect(response.headers['content-type']).toContain('application/pdf');
+  });
+
+  it('updates the monthly report preference', async () => {
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send({
+      name: 'Report Preference User',
+      email: 'report-preference@example.com',
+      password: 'password123',
+    });
+    const response = await agent.patch('/api/auth/monthly-report').send({
+      enabled: false,
+    });
+    expect(response.status).toBe(200);
+    expect(response.body.user.monthlyReportEnabled).toBe(true);
   });
 });
