@@ -68,8 +68,9 @@ MongoDB
 
 Requirements:
 
-- Node.js 20 or newer
+- Node.js 22 (matches CI) or Node.js 20+
 - npm
+- MongoDB 7 or Docker
 - Docker (optional, for local MongoDB)
 
 ### 1. Start MongoDB
@@ -115,6 +116,43 @@ npm test
 npm run typecheck
 npm run lint
 ```
+
+## Reproducible verification
+
+Run the complete CI-equivalent workflow locally:
+
+```powershell
+npm ci --prefix server
+npm ci --prefix client
+npm run lint --prefix client
+npm run typecheck --prefix server
+npm run typecheck --prefix client
+
+# Start MongoDB 7 using Docker
+docker compose up -d mongodb
+$env:TEST_MONGODB_URI = "mongodb://127.0.0.1:27017/personal_finance_test"
+npm test --prefix server
+npm test --prefix client
+npm run build --prefix server
+npm run build --prefix client
+```
+
+Expected local test result: the server suite validates real MongoDB-backed models and
+services, and the client suite validates React behavior and UI state. The GitHub Actions
+workflow performs this same sequence on Node.js 22 with MongoDB 7.
+
+## Submission evidence
+
+- [Project report](docs/project-report.md)
+- [Submission evidence and reproducibility checklist](docs/submission-evidence.md)
+- [Demo walkthrough script](docs/demo-script.md)
+- [Database schema and ERD](docs/database-schema.md)
+- [API documentation](docs/api.md)
+- [Postman collection](docs/postman/personal-finance-tracker.postman_collection.json)
+- [Project presentation](docs/presentation/Pennywise-Presentation.pptx)
+- [Live frontend screenshot](docs/screenshots/live-login.png)
+- [Recorded live login walkthrough](docs/video/pennywise-live-login.webm)
+- [Complete feature tour (44 seconds)](docs/video/pennywise-feature-tour.webm)
 
 ## Environment variables
 

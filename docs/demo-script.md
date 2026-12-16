@@ -1,6 +1,7 @@
-# Short Project Demonstration Script (2–3 Minutes)
+# Project Demonstration Script (5–8 Minutes)
 
-Use this step-by-step guide when recording your screen walkthrough video of the live deployed app at `https://personal-finance-tracker-psi-azure.vercel.app`.
+Use this step-by-step guide when recording the live deployed app at
+`https://personal-finance-tracker-psi-azure.vercel.app`.
 
 ## Setup Before Recording
 - Open `https://personal-finance-tracker-psi-azure.vercel.app` in a clean browser window (1280×720 or 1440×900).
