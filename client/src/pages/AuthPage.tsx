@@ -75,6 +75,12 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             <div className="google-login">
               <GoogleOAuthProvider clientId={googleClientId}>
                 <GoogleLogin
+                  theme="filled_blue"
+                  size="large"
+                  text="continue_with"
+                  shape="pill"
+                  logo_alignment="left"
+                  width={340}
                   onSuccess={async ({ credential }) => {
                     setServerError('');
                     if (!credential) {
@@ -89,6 +95,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
                   }}
                   onError={() => setServerError('Google login failed.')}
                   useOneTap={false}
+                  containerProps={{ className: 'google-login-button' }}
                 />
               </GoogleOAuthProvider>
             </div>

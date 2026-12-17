@@ -298,7 +298,28 @@ textarea:focus-visible {
   height: 1px;
   background: #d5ddd9;
 }
-.google-login { display: flex; justify-content: center; }
+.google-login {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.google-login-button {
+  display: flex !important;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  filter: drop-shadow(0 8px 18px rgba(66, 133, 244, .18));
+  transition: filter .18s ease, transform .18s ease;
+}
+.google-login-button:hover {
+  filter: drop-shadow(0 10px 24px rgba(66, 133, 244, .28));
+  transform: translateY(-1px);
+}
+.google-login-button iframe {
+  border-radius: 999px !important;
+  overflow: hidden;
+}
 .success {
   padding: 12px;
   border-radius: 10px;
