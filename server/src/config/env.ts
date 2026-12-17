@@ -11,6 +11,7 @@ export const env = {
   cookieSameSite: (process.env.COOKIE_SAME_SITE ?? 'lax') as 'lax' | 'strict' | 'none',
   supportEmail: process.env.SUPPORT_EMAIL,
   supportEmailPass: process.env.SUPPORT_EMAIL_PASS,
+  googleClientId: process.env.GOOGLE_CLIENT_ID,
   cronSecret: process.env.CRON_SECRET,
   smtpHost: process.env.SMTP_HOST ?? 'smtp.gmail.com',
   smtpPort: Number(process.env.SMTP_PORT ?? 465),

@@ -33,6 +33,7 @@ describe('AppShell', () => {
             loading: false,
             login: vi.fn(),
             register: vi.fn(),
+            googleLogin: vi.fn(),
             logout,
             setMonthlyReportEnabled: vi.fn(),
           }}

@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Navigate, Link, useLocation } from 'react-router-dom';
@@ -15,7 +16,7 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
-  const { user, login, register } = useAuth();
+  const { user, login, register, googleLogin } = useAuth();
   const location = useLocation();
   const [serverError, setServerError] = useState('');
   const { register: field, handleSubmit, formState: { errors, isSubmitting } } =
@@ -32,6 +33,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
       setServerError(errorMessage(error));
     }
   };
+
+  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
   return (
     <div className="auth-page">
@@ -66,9 +69,37 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             {mode === 'login' ? 'Sign in' : 'Create account'}
           </button>
         </form>
-        <Link to={mode === 'login' ? '/register' : '/login'}>
-          {mode === 'login' ? 'Need an account? Register' : 'Already registered? Sign in'}
-        </Link>
+        {mode === 'login' && googleClientId && (
+          <>
+            <div className="auth-divider"><span>or</span></div>
+            <div className="google-login">
+              <GoogleOAuthProvider clientId={googleClientId}>
+                <GoogleLogin
+                  onSuccess={async ({ credential }) => {
+                    setServerError('');
+                    if (!credential) {
+                      setServerError('Google login failed.');
+                      return;
+                    }
+                    try {
+                      await googleLogin(credential);
+                    } catch (error) {
+                      setServerError(errorMessage(error));
+                    }
+                  }}
+                  onError={() => setServerError('Google login failed.')}
+                  useOneTap={false}
+                />
+              </GoogleOAuthProvider>
+            </div>
+          </>
+        )}
+        <div className="auth-links">
+          <Link to={mode === 'login' ? '/register' : '/login'}>
+            {mode === 'login' ? 'Need an account? Register' : 'Already registered? Sign in'}
+          </Link>
+          {mode === 'login' && <Link to="/forgot-password">Forgot password?</Link>}
+        </div>
         <Link to="/contact">Contact us</Link>
         {location.pathname === '/login' && <span className="demo-note">Secure cookie authentication</span>}
       </section>

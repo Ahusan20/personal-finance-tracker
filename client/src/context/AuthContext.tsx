@@ -51,6 +51,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(response.data.user);
   };
 
+  const googleLogin = async (credential: string) => {
+    const response = await api.post<{ user: User }>('/auth/google', { credential });
+    setUser(response.data.user);
+  };
+
   const logout = async () => {
     try {
       await api.post('/auth/logout');
@@ -72,6 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       login,
       register,
+      googleLogin,
       logout,
       setMonthlyReportEnabled,
     }),

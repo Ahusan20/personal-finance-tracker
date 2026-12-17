@@ -17,6 +17,9 @@ vi.mock('../src/services/authService.js', async () => {
     }),
     register: vi.fn().mockResolvedValue(user),
     login: vi.fn().mockResolvedValue(user),
+    requestPasswordReset: vi.fn().mockResolvedValue(undefined),
+    resetPassword: vi.fn().mockResolvedValue(undefined),
+    googleLogin: vi.fn().mockResolvedValue(user),
     findUserById: vi.fn().mockResolvedValue(user),
     updateMonthlyReportPreference: vi.fn().mockResolvedValue(user),
   };
@@ -160,6 +163,33 @@ describe('Personal Finance API', () => {
   it('allows logout without an active cookie', async () => {
     const response = await request(app).post('/api/auth/logout');
     expect(response.status).toBe(204);
+  });
+
+  it('returns a generic password reset request response', async () => {
+    const response = await request(app).post('/api/auth/forgot-password').send({
+      email: 'missing@example.com',
+    });
+    expect(response.status).toBe(200);
+    expect(response.body.message).toContain('If an account exists');
+  });
+
+  it('accepts a password reset token', async () => {
+    const response = await request(app).post('/api/auth/reset-password').send({
+      token: 'valid-reset-token',
+      password: 'new-password123',
+    });
+    expect(response.status).toBe(200);
+    expect(response.body.message).toContain('reset');
+  });
+
+  it('authenticates with a Google credential', async () => {
+    const agent = request.agent(app);
+    const response = await agent.post('/api/auth/google').send({
+      credential: 'google-id-token',
+    });
+    expect(response.status).toBe(200);
+    expect(response.body.user.email).toBe('test@example.com');
+    expect((await agent.get('/api/auth/me')).status).toBe(200);
   });
 
   it('returns 400 for invalid resource ids and malformed JSON', async () => {

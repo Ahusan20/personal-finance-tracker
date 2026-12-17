@@ -14,6 +14,19 @@ export const loginSchema = z.object({
   password: z.string().min(1).max(72),
 });
 
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string().min(1),
+  password: z.string().min(8).max(72),
+});
+
+export const googleLoginSchema = z.object({
+  credential: z.string().min(1),
+});
+
 const incomeCategories = ['Salary', 'Freelance', 'Investment', 'Other Income'];
 const transactionExpenseCategories = categories.filter(
   (category) => !incomeCategories.includes(category),

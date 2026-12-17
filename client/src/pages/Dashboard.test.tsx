@@ -58,6 +58,7 @@ describe('Dashboard', () => {
           loading: false,
           login: vi.fn(),
           register: vi.fn(),
+          googleLogin: vi.fn(),
           logout: vi.fn(),
           setMonthlyReportEnabled: vi.fn(),
         }}

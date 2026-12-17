@@ -3,11 +3,20 @@ import { env } from '../config/env.js';
 import {
   createToken,
   findUserById,
+  googleLogin,
   login,
   register,
+  requestPasswordReset,
+  resetPassword,
   updateMonthlyReportPreference,
 } from '../services/authService.js';
-import { loginSchema, registerSchema } from '../utils/validation.js';
+import {
+  forgotPasswordSchema,
+  googleLoginSchema,
+  loginSchema,
+  registerSchema,
+  resetPasswordSchema,
+} from '../utils/validation.js';
 import { getAuthenticatedUserId } from '../utils/auth.js';
 
 function setToken(res: Response, userId: string): void {
@@ -35,6 +44,51 @@ export async function loginController(req: Request, res: Response, next: NextFun
   try {
     const input = loginSchema.parse(req.body);
     const user = await login(input.email, input.password);
+    setToken(res, user.id);
+    res.json({ user });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function forgotPasswordController(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const input = forgotPasswordSchema.parse(req.body);
+    await requestPasswordReset(input.email);
+    res.json({
+      message: 'If an account exists for that email, a password reset link has been sent.',
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function resetPasswordController(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const input = resetPasswordSchema.parse(req.body);
+    await resetPassword(input.token, input.password);
+    res.json({ message: 'Your password has been reset.' });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function googleLoginController(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const input = googleLoginSchema.parse(req.body);
+    const user = await googleLogin(input.credential);
     setToken(res, user.id);
     res.json({ user });
   } catch (error) {

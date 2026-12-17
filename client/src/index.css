@@ -283,6 +283,29 @@ textarea:focus-visible {
 .auth-card p { margin: 0; color: #6d7d77; }
 .auth-card form { display: grid; gap: 14px; }
 .auth-card a { color: #0b8061; text-align: center; font-weight: 650; }
+.auth-links { display: grid; gap: 10px; }
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6d7d77;
+  font-size: .82rem;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d5ddd9;
+}
+.google-login { display: flex; justify-content: center; }
+.success {
+  padding: 12px;
+  border-radius: 10px;
+  background: #e0f6ed;
+  color: #087c61;
+  border: 1px solid #bee9d9;
+}
 .demo-note { color: #6d7d77; font-size: .82rem; text-align: center; }
 .error { padding: 12px; border-radius: 10px; background: #fff0ee; color: #ad3434; border: 1px solid #ffd5d0; }
 .loading-screen, .loading { padding: 40px; text-align: center; }
@@ -569,6 +592,14 @@ textarea:focus-visible {
   }
   .text-button,
   .auth-card a { color: #5fe0b6; }
+  .auth-divider { color: #91a69d; }
+  .auth-divider::before,
+  .auth-divider::after { background: #29443b; }
+  .success {
+    background: #17382e;
+    border-color: #29443b;
+    color: #70ddb9;
+  }
 
   .transaction-list > div,
   .budget-list article { border-color: #29443b; }
