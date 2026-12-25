@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
-  "author": "",
+  "author": "Ahusan Shajith S",
   "license": "ISC",
   "type": "module",
   "dependencies": {

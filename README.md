@@ -2,6 +2,8 @@
 
 A responsive full-stack personal finance tracker (**Pennywise**) built with React, TypeScript, Express, MongoDB, and Tailwind CSS.
 
+**Developer:** Ahusan Shajith S
+
 **Live Demo:** [Frontend App](https://personal-finance-tracker-psi-azure.vercel.app) · [API Health](https://personal-finance-api-tau.vercel.app/api/health) · [Repository](https://github.com/Ahusan20/personal-finance-tracker)
 
 ## Tech Stack

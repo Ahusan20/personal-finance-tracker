@@ -2,6 +2,7 @@
   "name": "client",
   "private": true,
   "version": "0.0.0",
+  "author": "Ahusan Shajith S",
   "type": "module",
   "scripts": {
     "dev": "vite",
